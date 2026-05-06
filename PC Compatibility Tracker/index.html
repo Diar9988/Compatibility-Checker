@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PC Compatibility Checker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>PC Compatibility Checker</h1>
+            <p class="subtitle">Build your PC and check part compatibility</p>
+        </header>
+
+        <div class="main-content">
+            <div class="parts-selector">
+                <h2>Select Your Parts</h2>
+                
+                <div class="part-group">
+                    <label for="cpu">Processor (CPU)</label>
+                    <select id="cpu" onchange="checkCompatibility()">
+                        <option value="">Select a CPU...</option>
+                    </select>
+                </div>
+
+                <div class="part-group">
+                    <label for="motherboard">Motherboard</label>
+                    <select id="motherboard" onchange="checkCompatibility()">
+                        <option value="">Select a Motherboard...</option>
+                    </select>
+                </div>
+
+                <div class="part-group">
+                    <label for="ram">Memory (RAM)</label>
+                    <select id="ram" onchange="checkCompatibility()">
+                        <option value="">Select RAM...</option>
+                    </select>
+                </div>
+
+                <div class="part-group">
+                    <label for="gpu">Graphics Card (GPU)</label>
+                    <select id="gpu" onchange="checkCompatibility()">
+                        <option value="">Select a GPU...</option>
+                    </select>
+                </div>
+
+                <div class="part-group">
+                    <label for="storage">Storage</label>
+                    <select id="storage" onchange="checkCompatibility()">
+                        <option value="">Select Storage...</option>
+                    </select>
+                </div>
+
+                <div class="part-group">
+                    <label for="psu">Power Supply (PSU)</label>
+                    <select id="psu" onchange="checkCompatibility()">
+                        <option value="">Select a PSU...</option>
+                    </select>
+                </div>
+
+                <div class="part-group">
+                    <label for="case">Case</label>
+                    <select id="case" onchange="checkCompatibility()">
+                        <option value="">Select a Case...</option>
+                    </select>
+                </div>
+
+                <button class="clear-btn" onclick="clearAll()">Clear All Selections</button>
+            </div>
+
+            <div class="compatibility-results">
+                <h2>Compatibility Results</h2>
+                <div id="results">
+                    <p class="placeholder">Select parts to check compatibility...</p>
+                </div>
+                
+                <div class="build-summary" id="buildSummary" style="display: none;">
+                    <h3>Build Summary</h3>
+                    <div id="summaryContent"></div>
+                    <div class="power-estimate">
+                        <strong>Estimated Power Draw: <span id="powerDraw">0</span>W</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="parts-data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
